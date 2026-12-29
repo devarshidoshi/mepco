@@ -18,6 +18,81 @@
     <link rel="stylesheet" href="vcard/css/custom.css" />
     <title>Jaimeen Parekh</title>
 
+    <style>
+        .catalogue-img {
+            display: block;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .catalogue-img:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+        }
+
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.9);
+            padding: 24px;
+        }
+
+        .lightbox.is-open {
+            display: flex;
+        }
+
+        .lightbox-image {
+            max-width: 92vw;
+            max-height: 88vh;
+            object-fit: contain;
+            border-radius: 8px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+        }
+
+        .lightbox-close,
+        .lightbox-nav {
+            position: absolute;
+            border: 0;
+            background: rgba(255, 255, 255, 0.15);
+            color: #fff;
+            cursor: pointer;
+            border-radius: 50%;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            line-height: 1;
+            transition: background 0.2s ease;
+        }
+
+        .lightbox-close:hover,
+        .lightbox-nav:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .lightbox-close {
+            top: 16px;
+            right: 20px;
+        }
+
+        .lightbox-prev {
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .lightbox-next {
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+    </style>
+
     <script>
         // On page load or when changing themes, best to add inline in `head` to avoid FOUC
         if (localStorage.getItem("color-theme") === "dark" || (!("color-theme" in localStorage) && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
@@ -140,7 +215,7 @@
                                 </span>
                                 <div class="text-left ml-2.5">
                                     <p class="text-xs text-[#44566C] dark:text-[#A6A6A6]"> Email </p>
-                                    <p class="dark:text-white"><a href="mailto:sales@miracleelectro.in">sales@miracleelectro.in</a></p>
+                                    <p class="dark:text-white"><a href="mailto:sales@miracleelectro.com">sales@miracleelectro.com</a></p>
                                 </div>
                             </div>
                             <div class="flex border-b border-[#E3E3E3] dark:border-[#3D3A3A] py-2.5">
@@ -239,7 +314,7 @@
                                                 </span>
                                                 <div class="text-left ml-2.5">
                                                     <p class="text-xs text-[#44566C] dark:text-[#A6A6A6]"> Email </p>
-                                                    <p class="dark:text-white"><a href="mailto:sales@miracleelectro.in">sales@miracleelectro.in</a></p>
+                                                    <p class="dark:text-white"><a href="mailto:sales@miracleelectro.com">sales@miracleelectro.com</a></p>
                                                 </div>
                                             </div>
 
@@ -274,17 +349,35 @@
                                         </p>
                                         <h2 class="mt-6 mb-1 text-[26px] font-semibold dark:text-white">Key Offerings</h2>
                                         <p class="text-[#44566c] leading-7 mt-2.5 dark:text-color-910">
-                                            • CCTV/Video Surveillance Products <br> 
-                                            • Interactive & Digital Signage Display <br>
-                                            • Burglar Home Security System <br>
-                                            • Home Automation Solutions <br>
-                                            • Fire Alarm System <br>
-                                            • Video Door Phones / Locks <br>
-                                            • Access Control / Time Attending Systems </p>
+                                            • CCTV Surveillance Solutions <br>
+                                            • Wireless Intrusion &amp; Fire Alarm Security System <br>
+                                            • Time attendance &amp; Access Control Solutions <br>
+                                            • Video Door Phone Solutions <br>
+                                            • Commercial TV &amp; Digital Interactive Solutions </p>
                                     </div>
                                     <div></div>
                                 </div>
-                            </div> 
+                            </div>
+
+                            <!-- catalogue section start -->
+                            <div class="mt-10">
+                                <h2 class="mt-6 mb-1 text-[26px] font-semibold dark:text-white">Catalogue</h2>
+                                <div class="space-y-6 mt-5">
+                                    <img class="catalogue-img w-full rounded-2xl shadow-md cursor-zoom-in"
+                                        src="vcard/MEPCO/1.jpg" alt="MEPCO Catalogue - Page 1" />
+                                    <img class="catalogue-img w-full rounded-2xl shadow-md cursor-zoom-in"
+                                        src="vcard/MEPCO/2.jpg" alt="MEPCO Catalogue - Page 2" />
+                                    <img class="catalogue-img w-full rounded-2xl shadow-md cursor-zoom-in"
+                                        src="vcard/MEPCO/3.jpg" alt="MEPCO Catalogue - Page 3" />
+                                    <img class="catalogue-img w-full rounded-2xl shadow-md cursor-zoom-in"
+                                        src="vcard/MEPCO/4.jpg" alt="MEPCO Catalogue - Page 4" />
+                                    <img class="catalogue-img w-full rounded-2xl shadow-md cursor-zoom-in"
+                                        src="vcard/Laxmi/1.jpg" alt="Laxmi Catalogue - Page 1" />
+                                    <img class="catalogue-img w-full rounded-2xl shadow-md cursor-zoom-in"
+                                        src="vcard/Laxmi/2.jpg" alt="Laxmi Catalogue - Page 2" />
+                                </div>
+                            </div>
+                            <!-- catalogue section end -->
 
                         </div>
                         <!-- <div class="pb-12 px-2 sm:px-5 md:px-10 lg:px-14">
@@ -354,7 +447,7 @@
 
                         <!-- footer start -->
                         <footer class="overflow-hidden rounded-b-2xl" style="background: transparent">
-                            <p class="text-center py-6 text-gray-lite dark:text-color-910"> © 2023 All Rights Reserved
+                            <p class="text-center py-6 text-gray-lite dark:text-color-910"> © <span class="current-year"></span> All Rights Reserved
                                 by <a class="hover:text-[#FA5252] duration-300 transition"
                                     href="https://lancingdev.com/" target="_blank"
                                     rel="noopener noreferrer">Lancing Dev</a>. </p>
@@ -368,12 +461,73 @@
     </div>
     <!-- End bgHomeBg -->
 
+    <!-- lightbox start -->
+    <div id="catalogue-lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Catalogue image viewer">
+        <button type="button" class="lightbox-close" aria-label="Close">&times;</button>
+        <button type="button" class="lightbox-nav lightbox-prev" aria-label="Previous image">&#8249;</button>
+        <img class="lightbox-image" alt="" />
+        <button type="button" class="lightbox-nav lightbox-next" aria-label="Next image">&#8250;</button>
+    </div>
+    <!-- lightbox end -->
 
     <!--==== js =====-->
     <script src="vcard/js/vendor/jquary.min.js"></script>
     <script src="vcard/js/vendor/slick.js"></script>
     <!-- main js -->
     <script src="vcard/js/main.js"></script>
+    <script>
+        document.querySelectorAll(".current-year").forEach(function (el) {
+            el.textContent = new Date().getFullYear();
+        });
+
+        (function () {
+            var images = Array.prototype.slice.call(document.querySelectorAll(".catalogue-img"));
+            var lightbox = document.getElementById("catalogue-lightbox");
+            var lightboxImage = lightbox.querySelector(".lightbox-image");
+            var currentIndex = 0;
+
+            function showImage(index) {
+                currentIndex = (index + images.length) % images.length;
+                lightboxImage.src = images[currentIndex].src;
+                lightboxImage.alt = images[currentIndex].alt;
+            }
+
+            function openLightbox(index) {
+                showImage(index);
+                lightbox.classList.add("is-open");
+                document.body.style.overflow = "hidden";
+            }
+
+            function closeLightbox() {
+                lightbox.classList.remove("is-open");
+                lightboxImage.removeAttribute("src");
+                document.body.style.overflow = "";
+            }
+
+            images.forEach(function (image, index) {
+                image.addEventListener("click", function () {
+                    openLightbox(index);
+                });
+            });
+
+            lightbox.querySelector(".lightbox-close").addEventListener("click", closeLightbox);
+            lightbox.querySelector(".lightbox-prev").addEventListener("click", function () {
+                showImage(currentIndex - 1);
+            });
+            lightbox.querySelector(".lightbox-next").addEventListener("click", function () {
+                showImage(currentIndex + 1);
+            });
+            lightbox.addEventListener("click", function (event) {
+                if (event.target === lightbox) closeLightbox();
+            });
+            document.addEventListener("keydown", function (event) {
+                if (!lightbox.classList.contains("is-open")) return;
+                if (event.key === "Escape") closeLightbox();
+                else if (event.key === "ArrowLeft") showImage(currentIndex - 1);
+                else if (event.key === "ArrowRight") showImage(currentIndex + 1);
+            });
+        })();
+    </script>
 </body>
 
 
